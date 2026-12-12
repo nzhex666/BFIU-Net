@@ -7,7 +7,7 @@ import re
 import tempfile
 
 
-MODEL_ID = "bfiu_net_e1start_e0skip_c32_64_128_bneck2_tconvalign_nobn_v2"
+MODEL_ID = "bfiu_net_e1start_e0skip_c32_64_128_bneck2_nearestfuse_tconvalign_nobn_v3"
 CONTRACT_SCHEMA_VERSION = 4
 CONTRACT_DATASET = "__hrnet_architecture_contract__"
 SOURCE_DATASET = "__hrnet_source_manifest__"
@@ -300,7 +300,8 @@ def load_weights_checked(model, filepath):
         if stored.get("schema_version") != CONTRACT_SCHEMA_VERSION:
             raise ValueError("Architecture contract schema version mismatch")
         if stored.get("model_id") != MODEL_ID or _text(handle.attrs.get("model_id", "")) != MODEL_ID:
-            raise ValueError("Architecture model ID mismatch (four-level/v4/legacy/Step06 weights rejected)")
+            raise ValueError("Architecture model ID mismatch: expected {!r} in both the "
+                             "HDF5 attributes and the architecture contract".format(MODEL_ID))
         if stored.get("topology_sha256") != _sha(stored.get("topology")):
             raise ValueError("Architecture topology SHA-256 mismatch")
         if _text(handle.attrs.get("architecture_sha256", "")) != stored["topology_sha256"]:

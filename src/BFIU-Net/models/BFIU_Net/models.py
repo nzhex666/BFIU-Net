@@ -16,7 +16,6 @@ BOTTLENECK_BLOCKS = 2
 BOTTLENECK_PLANES = 64
 BOTTLENECK_EXPANSION = 4
 DEFAULT_STAGE_MODULES = (1,)
-MODEL_ID = "bfiu_net_e1start_e0skip_c32_64_128_bneck2_tconvalign_nobn_v2"
 
 
 def _local_module(name):
@@ -36,6 +35,7 @@ def _local_module(name):
 _blocks = _local_module("blocks")
 _fusion = _local_module("fusion")
 _checkpoints = _local_module("checkpoints")
+MODEL_ID = _checkpoints.MODEL_ID
 get_architecture_contract = _checkpoints.get_architecture_contract
 save_weights_checked = _checkpoints.save_weights_checked
 load_weights_checked = _checkpoints.load_weights_checked
